@@ -2,6 +2,7 @@ import requests
 import json
 
 import pandas as pd
+import matplotlib.pyplot as plt
 
 
 URL = "https://api.open-meteo.com/v1/forecast"
@@ -38,3 +39,11 @@ data_kyiv_cleaned = pd.DataFrame(data_kyiv["hourly"])
 # temp_more_20.to_csv("temp_more_20.csv", index=False)
 
 print(data_kyiv_cleaned.describe())
+
+fig, aboba = plt.subplots()
+aboba.plot(data_kyiv_cleaned["time"], data_kyiv_cleaned["temperature_2m"], marker= "o", color = "blue")
+aboba.set_title("Показники температури")
+aboba.set_xlabel("Час")
+aboba.set_ylabel("Температура")
+plt.show()
+
