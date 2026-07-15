@@ -1,5 +1,9 @@
 import requests
 import json
+
+import pandas as pd
+
+
 URL = "https://api.open-meteo.com/v1/forecast"
 params = {
     "latitude":50.91194,
@@ -14,10 +18,8 @@ else:
     print(f"Дані не отримано, код помилки {response.status_code}")
 
 data_weather = response.json()
-print(json.dumps(data_weather, indent=4))
+# print(json.dumps(data_weather, indent=4))
 
-
-URL1 = "https://api.open-meteo.com/v1/forecast"
 params1 = {
     "latitude":50.4501,
     "longitude":30.5234,
@@ -25,8 +27,14 @@ params1 = {
 
 }
 
-data = requests.get(url=URL1, params=params1)
+data = requests.get(url=URL, params=params1)
 data_kyiv = data.json()
 
-for i in range(5):
-    print(data_kyiv["hourly"]["time"][i], data_kyiv["hourly"]["temperature_2m"][i])
+# for i in range(5):
+#     print(data_kyiv["hourly"]["time"][i], data_kyiv["hourly"]["temperature_2m"][i])
+
+data_kyiv_cleaned = pd.DataFrame(data_kyiv["hourly"])
+# temp_more_20  = data_kyiv_cleaned[data_kyiv_cleaned["temperature_2m"] > 20]
+# temp_more_20.to_csv("temp_more_20.csv", index=False)
+
+print(data_kyiv_cleaned.describe())
